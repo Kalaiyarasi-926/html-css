@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keyframes</title>
+</head>
+<body>
+    <style>
+        .animate-box {
+            width: 111px;
+            height: 30px;
+            background-color: white;
+            color: purple;
+            animation: move 4s infinite ease-in-out;
+        }
+        @keyframes move{
+            0%{
+                transform: translateX(100px);
+                background-color: rgb(64, 85, 167);
+            }
+            50%{
+                 transform: translateX(100px);
+                background-color: black;
+            }
+            from { transform: translateX(100px);}
+            to { transform: translateY(100px);}
+        }
+            
+        
+    </style>
+    <div class="animate-box">Kalaiyarasi</div>
+    <div class="animate-box">Rithiksha</div>
+    
+</body>
+</html>

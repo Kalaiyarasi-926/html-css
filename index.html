@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+     <h1>kalaiyarasi</h1>
+    <h3>Rithu</h3>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+        }
+        .flexx{
+            display:grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap:6px;
+            box-shadow: 0 0 10px;
+            margin-bottom: 20px;
+        }
+        .it1, .it2 {
+            padding: 20px;
+            background: aqua;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: bold;
+        }
+        .it1:hover, .it2:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            background: lightblue;
+        }
+        h1 {
+            color: rgb(255, 0, 140);
+            transition: all 0.3s;
+        }
+        h1:hover {
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            transform: scale(1.05);
+        }
+        input {
+            border-radius: 20px;
+            padding: 10px 15px;
+            box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.1);
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: medium;
+            border: 2px solid #ddd;
+            transition: all 0.3s;
+            width: 100%;
+            margin-bottom: 10px;
+        }
+        input:focus {
+            outline: none;
+            border-color: rgb(255, 0, 140);
+            box-shadow: 0 0 8px rgba(255, 0, 140, 0.3);
+        }
+        input:hover {
+            background-color: antiquewhite;
+        }
+        .error-message {
+            color: red;
+            font-size: 12px;
+            display: none;
+            margin-top: -8px;
+            margin-bottom: 8px;
+        }
+        .success-message {
+            color: green;
+            font-size: 12px;
+            display: none;
+            margin-top: -8px;
+            margin-bottom: 8px;
+        }
+        h3 {
+            color: rgb(75, 0, 128);
+        }
+        .sub {
+            background-color: rgb(255, 0, 55);
+            font-size: 20px;
+            padding: 10px 20px;
+            box-shadow: 5px 5px 5px rgba(0, 0, 0, 0.1);
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+            transition: all 0.3s;
+            margin: 5px;
+        }
+        .sub:hover {
+            background-color: rgb(78, 12, 18);
+            color: white;
+            transform: scale(1.05);
+        }
+        .sub:active {
+            transform: scale(0.95);
+        }
+        .join{
+            background: white; 
+            color: rgb(0, 174, 255);
+            width: 80px;
+            height: 40px;
+            border-radius: 5px;
+            border: 2px solid rgb(241, 24, 90);
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 5px;
+        }
+        .join:hover {
+            background: rgb(241, 24, 90);
+            color: white;
+        }
+        .tweet{
+            color: white;
+            background-color: deepskyblue;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 5px;
+        }
+        .tweet:hover {
+            background-color: rgb(0, 150, 220);
+            transform: scale(1.05);
+        }
+        .cont{
+            text-align: center;
+            background-color: rebeccapurple;
+            border-radius: 20px;
+            padding: 30px;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        .cont p {
+            color: white;
+            margin-bottom: 15px;
+        }
+        .cont a {
+            color: #00d4ff;
+            text-decoration: none;
+            transition: color 0.3s;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+        .cont a:hover {
+            color: white;
+            text-decoration: underline;
+        }
+        form {
+            text-align: left;
+            margin: 20px 0;
+        }
+        label {
+            color: white;
+            display: block;
+            margin-top: 10px;
+            margin-bottom: 5px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        a[href="b.html"] {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: rgb(255, 0, 140);
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        a[href="b.html"]:hover {
+            background-color: rgb(200, 0, 110);
+            transform: scale(1.05);
+        }
+    </style>
+    <div class="flexx">
+            <div class="it1" onclick="handleGridClick(this)">1</div>
+            <div class="it2" onclick="handleGridClick(this)">2</div>
+            <div class="it2" onclick="handleGridClick(this)">3</div>
+            <div class="it2" onclick="handleGridClick(this)">4</div>
+        </div>
+    <div class="cont">
+    <p>Welcome! Please fill the form below</p>
+    <a href="https://chatgpt.com/?utm_source=microsoft&utm_medium=paidsearch_brand&utm_campaign=MSFT_C_SEM_BBR_Core_CHT_BAU_ACQ_PER_MIX_ALL_APAC_IN_EN_110625&utm_term=chatgpt&utm_content=1175379920558659&utm_ad=&utm_match=e&msclkid=a152df8685b21787035db6a8ef4c0a7d" target="_blank">Visit ChatGPT</a> 
+    <form onsubmit="validateForm(event)">
+        <div class="form-group">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required>
+            <div class="error-message" id="nameError">Name must be at least 2 characters</div>
+        </div>
+        
+        <div class="form-group">
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required onblur="validateEmail()">
+            <div class="error-message" id="emailError">Please enter a valid email</div>
+            <div class="success-message" id="emailSuccess">Email looks good!</div>
+        </div>
+
+        <div class="form-group">
+            <label for="gender">Gender:</label>
+            <select id="gender" name="gender" style="padding: 8px; border-radius: 5px; width: 100%;">
+                <option value="">Select Gender</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+                <option value="other">Other</option>
+            </select>
+        </div>
+
+        <input type="submit" value="Submit" style="background-color: #4CAF50; color: white; cursor: pointer; padding: 10px; border: none;">
+    </form>
+
+    <div>
+        <button class="sub">SUBSCRIBE</button>
+        <button class="join">JOIN</button>
+        <button class="tweet">TWEET</button>
+    </div>
+    </div>
+    <a href="b.html">View Placement Table</a>
+    <a href="c.html">View Animations</a>
+
+    <script>
+        function handleGridClick(element) {
+            alert('You clicked on: ' + element.textContent);
+            element.style.opacity = '0.7';
+            setTimeout(() => element.style.opacity = '1', 300);
+        }
+        
+        function validateEmail() {
+            const email = document.getElementById('email').value;
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            const errorMsg = document.getElementById('emailError');
+            const successMsg = document.getElementById('emailSuccess');
+            
+            if (emailRegex.test(email)) {
+                errorMsg.style.display = 'none';
+                successMsg.style.display = 'block';
+                return true;
+            } else if (email.length > 0) {
+                errorMsg.style.display = 'block';
+                successMsg.style.display = 'none';
+                return false;
+            }
+            return true;
+        }
+        
+        function validateForm(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const nameError = document.getElementById('nameError');
+            
+            if (name.length < 2) {
+                nameError.style.display = 'block';
+                return false;
+            }
+            nameError.style.display = 'none';
+            
+            if (!validateEmail()) {
+                return false;
+            }
+            
+            alert('Form submitted successfully!');
+            event.target.reset();
+            document.getElementById('emailSuccess').style.display = 'none';
+        }
+        
+        document.querySelector('.tweet').addEventListener('click', function() {
+            alert('Tweet functionality would be implemented here!');
+        });
+        
+        document.querySelector('.join').addEventListener('click', function() {
+            alert('Join functionality would be implemented here!');
+        });
+        
+        document.querySelector('.sub').addEventListener('click', function() {
+            alert('Subscribe functionality would be implemented here!');
+        });
+    </script>
+
+</body>
+</html>

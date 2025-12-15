@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1> Placement record</h1>
+    
+    <style>
+        h1{
+            text-align: center;
+        }
+        .search-box {
+            margin: 15px 0;
+            text-align: center;
+        }
+        .search-box input {
+            padding: 8px 15px;
+            width: 300px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        table{
+            border-collapse:collapse;
+            width:500px;
+            margin: 20px auto;
+        }
+        th{
+            border: 1px solid rgba(0, 0, 0, 0.395);
+            text-align: center;
+            background:red;
+            color:rgb(17, 17 ,17);
+            cursor: pointer;
+            user-select: none;
+            transition: background-color 0.3s;
+        }
+        th:hover {
+            background-color: darkred;
+        }
+        td{
+            border: 1px solid black;
+            text-align: center;
+            background: lightgray;
+            color:rgb(17, 17 ,17);
+            transition: background-color 0.2s;
+        }
+        tr:hover td{
+            background-color: rgb(221, 152, 152);
+        }
+        tr.hidden {
+            display: none;
+        }
+        ul{
+            list-style-type:square
+        }
+        .footer-text{
+            text-align: center;
+        }
+       
+    </style>
+    
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search by Name, Branch, or Company..." onkeyup="filterTable()">
+    </div>
+    
+    <div class="t">
+    <table id="placementTable">
+        <tr>
+            <th onclick="sortTable(0)">SI.NO</th>
+            <th onclick="sortTable(1)">NAME</th>
+            <th onclick="sortTable(2)">BRANCH</th>
+            <th onclick="sortTable(3)">COMPANY</th>
+        </tr>
+        <tr>
+            <td>1</td>
+            <td>Kalaiyarasi</td>
+            <td>IT</td>
+            <td>TCS</td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>Ashu</td>
+            <td>CSE</td>
+            <td>Amazon</td>
+        </tr>
+        <tr>
+            <td>3</td>
+            <td>Rikshu</td>
+            <td>CSE</td>
+            <td>Zoho</td>
+        </tr>
+    </table>
+    
+<h4>Fruits</h4>
+<ul>
+    <li>apple</li>
+    <li>berry</li>
+</ul>
+<h4>Colors</h4>
+<ol>
+    <li>red</li>
+    <li>blue</li>
+</ol>
+
+    <script>
+        function filterTable() {
+            const input = document.getElementById('searchInput').value.toLowerCase();
+            const table = document.getElementById('placementTable');
+            const rows = table.getElementsByTagName('tr');
+            
+            for (let i = 1; i < rows.length; i++) {
+                const row = rows[i];
+                const text = row.textContent.toLowerCase();
+                row.classList.toggle('hidden', !text.includes(input));
+            }
+        }
+        
+        function sortTable(columnIndex) {
+            const table = document.getElementById('placementTable');
+            const rows = Array.from(table.rows).slice(1);
+            
+            rows.sort((a, b) => {
+                const aText = a.cells[columnIndex].textContent.trim();
+                const bText = b.cells[columnIndex].textContent.trim();
+                return isNaN(aText) ? aText.localeCompare(bText) : aText - bText;
+            });
+            
+            rows.forEach(row => table.appendChild(row));
+        }
+    </script>
+
+</body>
+</html>
